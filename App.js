@@ -1,11 +1,26 @@
+import React from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View, Alert } from 'react-native';
+import FormularioLogin from './src/components/formularioLogin';
 
 export default function App() {
+
+  const email = "1234@gmail.com"
+  const contrasenia = "1234"
+
+  const verificarContrasenia = (mail, password) => {
+    if (mail === email && password === contrasenia) {
+      Alert.alert('Mensaje de exito')
+    }
+    else {
+      Alert.alert('Usuario o contraseña incorrectos, vuelva a intentar')
+    }
+  }
+
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
       <StatusBar style="auto" />
+      <FormularioLogin verificarContrasenia={verificarContrasenia} />
     </View>
   );
 }

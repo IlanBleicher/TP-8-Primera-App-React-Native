@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, TextInput, Image, Text, View, StyleSheet } from "react-native";
+import { TouchableOpacity, TextInput, Image, Text, View, StyleSheet } from "react-native";
 
 const FormularioLogin = ({ verificarContrasenia }) => {
     const imgLocal = require('../../../assets/logoCoca.png');
@@ -8,28 +8,36 @@ const FormularioLogin = ({ verificarContrasenia }) => {
 
     return (
         <View style={styles.formContainer}>
-            <Image source={imgLocal} style={styles.logo} />
+            <View style={styles.logoContainer}>
+                <Image source={imgLocal} style={styles.logo} />
+            </View>
 
             <TextInput
                 value={mail}
-                placeholder="Ingrese su email"
+                placeholder="holaFlecha-dev@como.estas?"
+                placeholderTextColor="#9a8fd9"
                 onChangeText={setMail}
                 style={styles.input}
+                autoCapitalize="none"
             />
             <TextInput
                 value={password}
-                placeholder="Ingrese su password"
+                placeholder="•••••••"
+                placeholderTextColor="#9a8fd9"
                 onChangeText={setPassword}
+                secureTextEntry
                 style={styles.input}
             />
 
-            <Button
-                title='Ingresar'
+            <TouchableOpacity
+                style={styles.button}
                 onPress={() => verificarContrasenia(mail, password)}
-            />
+            >
+                <Text style={styles.buttonText}>INGRESAR</Text>
+            </TouchableOpacity>
 
-            <Text style={styles.link}>¿Olvidaste la clave?</Text>
-            <Text style={styles.link}>Crear cuenta</Text>
+            <Text style={styles.link}>Olvidaste la clave?</Text>
+            <Text style={styles.link}>Crear Cuenta</Text>
         </View>
     );
 };
@@ -37,26 +45,60 @@ const FormularioLogin = ({ verificarContrasenia }) => {
 const styles = StyleSheet.create({
     formContainer: {
         width: '100%',
-        padding: 20,
+        paddingHorizontal: 24,
+        paddingTop: 24,
         alignItems: 'center',
+        backgroundColor: '#fff',
+        flex: 1,
+    },
+    logoContainer: {
+        width: '100%',
+        backgroundColor: '#fff',
+        borderRadius: 4,
+        paddingVertical: 24,
+        alignItems: 'center',
+        marginBottom: 24,
+        // sombrita suave como en la captura
+        shadowColor: '#000',
+        shadowOpacity: 0.05,
+        shadowRadius: 4,
+        elevation: 1,
     },
     logo: {
-        width: 200,
-        height: 100,
+        width: 220,
+        height: 90,
         resizeMode: 'contain',
-        marginBottom: 20,
     },
     input: {
         width: '100%',
         borderWidth: 1,
-        borderColor: '#ccc',
-        padding: 10,
-        marginBottom: 15,
-        borderRadius: 5,
+        borderColor: '#7C5CFC',
+        borderRadius: 6,
+        paddingVertical: 12,
+        paddingHorizontal: 14,
+        marginBottom: 14,
+        fontSize: 15,
+        color: '#333',
+    },
+    button: {
+        width: '100%',
+        backgroundColor: '#7C5CFC',
+        borderRadius: 6,
+        paddingVertical: 14,
+        alignItems: 'center',
+        marginTop: 6,
+        marginBottom: 18,
+    },
+    buttonText: {
+        color: '#fff',
+        fontSize: 15,
+        fontWeight: '700',
+        letterSpacing: 0.5,
     },
     link: {
-        marginTop: 15,
-        color: 'blue',
+        marginTop: 8,
+        color: '#333',
+        fontSize: 14,
     }
 });
 
